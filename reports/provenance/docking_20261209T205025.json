@@ -1,0 +1,30 @@
+{
+  "stage": "docking",
+  "started_utc": "2026-12-09T20:50:25.107365+00:00",
+  "finished_utc": "2026-12-09T20:51:51.068627+00:00",
+  "inputs": {},
+  "outputs": {
+    "data/work/FXR/6A5Y_A_LBD_9R0_redock_poses.pdbqt": "cc55f81321b6c6dea405ec61f8f02bbe126a83408fc56e545a2dfb85756e19e4",
+    "data/work/LXRA/5HJS_A_LBD_668_redock_poses.pdbqt": "38bd76d7b155a6c08aee1ff49f455a23b6221f14d6a72bc2f1f0ebdff86ea8e1",
+    "data/work/LXRB/5I4V_A_LBD_67S_redock_poses.pdbqt": "00b41e5b78c12668be11d78cc584caf9a8710431d42c586789548d0d65c50a6e",
+    "data/work/RXRA/6LB4_A_LBD_E8L_redock_poses.pdbqt": "faf26bedffe912792c3fb68534d039570e513c163518d24192e84c416269d5c1",
+    "reports/redock.json": "e879a5eca97ad60ab3595a03667b6a2b9c5b596752dc312cd01a709d752062a3"
+  },
+  "parameters": {
+    "exhaustiveness": 32,
+    "n_poses": 10,
+    "seed": 42,
+    "redock_rmsd_max": 2.0,
+    "target": null,
+    "library": null
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "requests": "2.34.2"
+  },
+  "notes": [
+    "RMSD is in-place (no superposition) and symmetry-corrected; hydrogens excluded. Ligand bond orders from the RCSB chemical-component definition."
+  ],
+  "failures": []
+}

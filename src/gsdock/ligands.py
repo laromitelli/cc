@@ -322,6 +322,14 @@ def main() -> int:
     ap.add_argument("--out", default=str(WORK_DIR / "ligands"))
     ap.add_argument("--keep-alerts", action="store_true", help="keep PAINS/Brenk hits")
     ap.add_argument("--calibrate-only", action="store_true")
+    ap.add_argument(
+        "--emit-smi",
+        default=None,
+        help="write the calibration actives (structures fetched from PubChem, "
+             "never written from memory) as a .smi library. Docking those "
+             "compounds is the positive control for a screen, so the set has "
+             "to be reproducible as a library file and not retyped.",
+    )
     args = ap.parse_args()
 
     out_dir = Path(args.out)
@@ -351,6 +359,16 @@ def main() -> int:
         json.dumps([asdict(r) for r in cal], indent=2), encoding="utf-8"
     )
     prov.add_output(out_dir / "calibration.json")
+
+    if args.emit_smi:
+        smi_path = Path(args.emit_smi)
+        smi_path.parent.mkdir(parents=True, exist_ok=True)
+        with smi_path.open("w", encoding="utf-8") as fh:
+            for rec in cal:
+                fh.write(f"{rec.smiles}\t{rec.name.replace(' ', '_')}\n")
+        prov.add_output(smi_path)
+        prov.note(f"emitted {len(cal)} calibration actives as a library: {smi_path}")
+        print(f"[ligands] calibration library -> {smi_path} ({len(cal)} compounds)")
 
     if args.calibrate_only or not args.library:
         print(f"[ligands] provenance {prov.write()}")

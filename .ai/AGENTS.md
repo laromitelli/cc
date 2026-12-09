@@ -33,10 +33,20 @@ reference structures are discovered at runtime and verified.
 
 ## Current state
 
-Stages `audit`, `fetch`, `colabfold_input`, `confidence`, `pockets` and
-`ligands` have been run against live APIs and pass their gates. No docking
-has been run: that needs Vina and Meeko installed, and the native-ligand
-redock gate (RMSD ≤ 2.0 Å) passed first.
+Stages `audit`, `fetch`, `colabfold_input`, `confidence`, `pockets`,
+`ligands` and `docking` have been run against live APIs and pass their
+gates.
+
+**The native-ligand redock gate passes on all four nuclear-receptor boxes**
+(FXR 0.29 Å, LXRα 1.71 Å, LXRβ 1.95 Å, RXRα 1.13 Å; stable across three
+seeds), so screening against them is licensed. Two caveats travel with
+that permission, both recorded in `reports/redock.json`: on **both LXR
+isoforms a closer pose was sampled and not scored best**, and LXRβ clears
+2.0 Å by 0.05 Å. Treat LXR rankings as qualitative.
+
+Still open in milestone 4c: **ProLIF rescoring** (the only thing that
+addresses agonist vs antagonist) and **decoy discrimination**. MUC5AC has
+no box, and will not have one until the CK dimer model passes 3c.
 
 ## Skills
 

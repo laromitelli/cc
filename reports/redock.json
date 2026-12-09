@@ -1,0 +1,62 @@
+[
+  {
+    "target": "FXR",
+    "box": "6A5Y_A_LBD_9R0",
+    "receptor": "data/work/FXR/6A5Y_A_LBD.cif",
+    "ligand_ccd": "9R0",
+    "rmsd_top_pose": 0.286,
+    "rmsd_best_pose": 0.286,
+    "best_pose_rank": 1,
+    "affinity_top_pose": -13.05,
+    "n_poses": 10,
+    "passed": true,
+    "verdict": "PASS: top pose within 2.0 A of the crystal pose",
+    "warnings": []
+  },
+  {
+    "target": "LXRA",
+    "box": "5HJS_A_LBD_668",
+    "receptor": "data/work/LXRA/5HJS_A_LBD.cif",
+    "ligand_ccd": "668",
+    "rmsd_top_pose": 1.708,
+    "rmsd_best_pose": 0.55,
+    "best_pose_rank": 2,
+    "affinity_top_pose": -11.963,
+    "n_poses": 10,
+    "passed": true,
+    "verdict": "PASS: top pose within 2.0 A of the crystal pose",
+    "warnings": [
+      "a closer pose (0.55 A) was sampled at rank 2 but not scored best: sampling found the crystal mode, scoring did not prefer it -- expect the same weakness when ranking unknown compounds"
+    ]
+  },
+  {
+    "target": "LXRB",
+    "box": "5I4V_A_LBD_67S",
+    "receptor": "data/work/LXRB/5I4V_A_LBD.cif",
+    "ligand_ccd": "67S",
+    "rmsd_top_pose": 1.948,
+    "rmsd_best_pose": 0.354,
+    "best_pose_rank": 2,
+    "affinity_top_pose": -11.178,
+    "n_poses": 10,
+    "passed": true,
+    "verdict": "PASS: top pose within 2.0 A of the crystal pose",
+    "warnings": [
+      "a closer pose (0.35 A) was sampled at rank 2 but not scored best: sampling found the crystal mode, scoring did not prefer it -- expect the same weakness when ranking unknown compounds"
+    ]
+  },
+  {
+    "target": "RXRA",
+    "box": "6LB4_A_LBD_E8L",
+    "receptor": "data/work/RXRA/6LB4_A_LBD.cif",
+    "ligand_ccd": "E8L",
+    "rmsd_top_pose": 1.13,
+    "rmsd_best_pose": 1.13,
+    "best_pose_rank": 1,
+    "affinity_top_pose": -9.007,
+    "n_poses": 10,
+    "passed": true,
+    "verdict": "PASS: top pose within 2.0 A of the crystal pose",
+    "warnings": []
+  }
+]

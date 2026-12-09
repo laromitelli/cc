@@ -22,6 +22,31 @@ python -c "import gemmi, rdkit, numpy, yaml, requests; print('ok')"
 - Docking tools are optional at this stage; the audit and prep stages do
   not need them.
 
+**On macOS (Apple Silicon), without conda.** Milestones 2–4c all run from
+a plain venv:
+
+```bash
+brew install python@3.11 boost swig
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/pip install meeko scipy
+```
+
+`pip install vina` **fails** on this platform: its `setup.py` looks for
+Boost only in a conda prefix, `/usr/local` and `/usr`, and then forces
+`-std=c++11`, which modern Boost headers do not compile under. Both are
+worked around from outside the package — point its conda check at the
+Homebrew prefix, and build the sdist with C++17:
+
+```bash
+pip download vina --no-binary :all: --no-deps -d /tmp/vina && tar xzf /tmp/vina/vina-*.tar.gz -C /tmp/vina
+sed -i '' 's/-std=c++11/-std=c++17/g' /tmp/vina/vina-*/setup.py
+CONDA_DEFAULT_ENV=brew CONDA_PREFIX=/opt/homebrew .venv/bin/pip install --no-build-isolation /tmp/vina/vina-*
+```
+
+Nothing in `src/` depends on the patch: it changes only how the
+dependency is compiled. `fpocket` is still absent, and still optional —
+every box in use comes from a co-crystal ligand.
+
 ---
 
 ## Milestone 2 — Target verification  ✅ *run, passing*
@@ -153,7 +178,8 @@ python -m gsdock.pockets --fpocket       # add fpocket (needs WSL on Windows)
 the co-crystal ligand and measure RMSD to the crystal pose. **RMSD ≤ 2.0 Å
 is the entry condition for screening against that receptor.** If the setup
 cannot reproduce a known answer, nothing it produces about unknown
-compounds means anything.
+compounds means anything. Implemented in `gsdock.docking`; run and passing
+for all four boxes — see 4c below for the numbers and their caveats.
 
 MUC5AC has no co-crystal ligand and therefore no box yet; its sites are
 interfaces and need `from_residues` once the CK dimer model passes 3c.
@@ -187,19 +213,64 @@ obeticholic acid SMILES missing its C24 carboxylic acid, MW 334 vs the
 true 420.6. It parsed cleanly and passed every filter. Structures are now
 fetched and MW-verified.)
 
-### 4c. Docking
+### 4c. Docking  ✅ *redock gate run, passing · screening path run*
 
-Receptor/ligand prep via Meeko to PDBQT, then Vina with the generated
-config files. Rescore poses with ProLIF interaction fingerprints rather
-than trusting the Vina score alone — for nuclear receptors, the
-diagnostic question is whether the pose makes the H12-stabilising contacts
-that distinguish an agonist from an antagonist.
+```powershell
+python -m gsdock.docking                                   # redock gate only
+python -m gsdock.docking data\work\ligands\docking_input.sdf   # gate, then screen
+```
 
-**Gate**
-- Native-ligand redock RMSD ≤ 2.0 Å (from 4a).
-- Decoy discrimination: actives from the calibration set should rank above
-  property-matched decoys (DUD-E style). If they do not, the scoring
-  function is not usable for this target and results are qualitative only.
+Receptor/ligand prep via Meeko to PDBQT, then Vina through its Python
+bindings. Ligand bond orders come from the RCSB chemical-component
+definition fetched at runtime, never from the coordinate block and never
+from memory: a ligand parsed from coordinates alone gets aromaticity,
+charges and therefore atom typing and the torsion tree wrong.
+
+**Gate — native-ligand redock, RMSD ≤ 2.0 Å.** Measured **in place**
+(`CalcRMS`, no superposition) and **symmetry-corrected**, hydrogens
+excluded. Superposing first — which `GetBestRMS` would do — flatters a
+pose sitting in the wrong subpocket, and the question a redock asks is
+"did it land where the crystal says".
+
+**Outcome of the run on 2026-12-09** (`reports/redock.json`;
+exhaustiveness 32, seed 42, 10 poses):
+
+| Target | Box | Native | Top-pose RMSD | Closest pose | Vina score |
+|---|---|---|---|---|---|
+| FXR | `6A5Y_A_LBD_9R0` | `9R0` | **0.29 Å** | 0.29 Å (rank 1) | −13.05 |
+| LXRα | `5HJS_A_LBD_668` | `668` | **1.71 Å** | 0.55 Å (rank 2) | −11.96 |
+| LXRβ | `5I4V_A_LBD_67S` | `67S` | **1.95 Å** | 0.35 Å (rank 2) | −11.18 |
+| RXRα | `6LB4_A_LBD_E8L` | `E8L` | **1.13 Å** | 1.13 Å (rank 1) | −9.01 |
+
+4/4 pass, and the result is stable: seeds 7 and 1234 reproduce it (FXR
+0.29, LXRα 0.53–1.71, LXRβ 1.95, RXRα 1.13–1.16 Å).
+
+**But read the fourth column before trusting a ranking.** On both LXR
+isoforms a near-native pose (0.55 Å, 0.35 Å) *was* sampled and was *not*
+scored best; LXRβ passes at 1.95 Å, 0.05 Å inside the threshold. Sampling
+finds the crystal mode, the scoring function does not prefer it. Expect
+the same weakness when ranking unknown compounds against the LXRs, which
+are the isoforms where direction of modulation matters most. Each such
+case is recorded as a warning on the result rather than smoothed away.
+
+**Screening path, same run.** The three calibration actives that survive
+the 4b filters, docked against all four boxes
+(`reports/docking.json`): T0901317 scores best on LXRα (−10.45) and FXR
+(−9.94); chenodeoxycholic acid −9.54 on FXR; all three score worst on
+RXRα (−5.8 to −8.7), which is the expected negative control, since none
+of them is a rexinoid. **Tropifexor and GW3965 never reach the docking
+stage at all** — the 4b filters flag them, exactly as that milestone
+records. A screen run this way cannot find the chemotypes that work.
+
+**Still outstanding for this milestone**
+- **ProLIF interaction-fingerprint rescoring is not implemented.** For
+  nuclear receptors the diagnostic question is whether a pose makes the
+  H12-stabilising contacts that separate an agonist from an antagonist,
+  and the Vina score does not answer it.
+- **Decoy discrimination has not been run.** Actives should rank above
+  property-matched decoys (DUD-E style); until that is measured, every
+  ranking here is qualitative. The redock gate says the setup can
+  reproduce a known pose, which is weaker than saying it can rank.
 
 ---
 

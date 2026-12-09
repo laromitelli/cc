@@ -43,9 +43,16 @@ python -m gsdock.fetch                 # download, clean, renumber, verify
 python -m gsdock.colabfold_input       # build prediction jobs
 python -m gsdock.pockets               # docking boxes from co-crystal ligands
 python -m gsdock.ligands --calibrate-only
+python -m gsdock.docking               # redock the native ligands: the gate
+python -m gsdock.docking data/work/ligands/docking_input.sdf   # then screen
 ```
 
 Reports land in `reports/`, derived structures in `data/work/`.
+
+`gsdock.docking` exits non-zero if any receptor fails to reproduce its own
+co-crystal pose within 2.0 A, and refuses to screen against a receptor
+that did. On macOS, see the Milestone 1 notes in `docs/ROADMAP.md`: Vina's
+Python bindings need a patched build.
 
 ## Layout
 
@@ -59,9 +66,11 @@ src/gsdock/
   confidence.py            pLDDT / PAE / ipTM parsing, rigid-block detection
   pockets.py               docking boxes + forbidden-region and confidence guards
   ligands.py               RDKit filtering, PubChem-sourced calibration set
+  docking.py               redock gate (in-place symmetry-corrected RMSD), Vina screening
 docs/ROADMAP.md            milestones and validation gates  <- start here
 docs/COLABFOLD.md          prediction settings and confidence interpretation
-reports/                   AUDIT.md, audit.json, extraction.json, boxes.json, provenance/
+reports/                   AUDIT.md, audit.json, extraction.json, boxes.json,
+                           redock.json, docking.json, provenance/
 ```
 
 ## What the audit established

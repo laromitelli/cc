@@ -32,7 +32,13 @@ src/gsdock/common.py         paths, cached HTTP, provenance  <- depends on nothi
     confidence.py            model assessment   (common)
     pockets.py               box definition     (common)
     ligands.py               ligand filtering   (common)
+    docking.py               redock gate + screen (common, fetch)
 ```
+
+`docking.py` imports `MIN_SEQ_IDENTITY` from `fetch.py` rather than
+restating it: the receptor-verification threshold must have exactly one
+definition, or a receptor could be refused by one stage and docked by
+another.
 
 **`common.py` must not import any other `gsdock` module.** Everything else
 may import `common`. Stages are otherwise independent and communicate
@@ -101,7 +107,13 @@ python -m gsdock.colabfold_input          # build prediction jobs
 python -m gsdock.confidence <results_dir> # assess predicted models
 python -m gsdock.pockets                  # docking boxes
 python -m gsdock.ligands --calibrate-only # check filters before screening
+python -m gsdock.docking                  # redock gate (exit 1 if any fails)
+python -m gsdock.docking <library.sdf>    # gate, then screen what passed
 ```
+
+`docking.py` exits non-zero when any redock fails, so it can gate a
+script. Docking tools are imported inside the functions that use them, so
+the other stages keep running on a machine with no Vina or Meeko.
 
 Run with `PYTHONPATH=src`, or install the package. There is currently **no
 `pyproject.toml`** — TO CONFIRM whether to add one and make `gsdock`
