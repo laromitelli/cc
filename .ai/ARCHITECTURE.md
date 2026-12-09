@@ -86,6 +86,14 @@ consequences recorded in [../docs/ROADMAP.md](../docs/ROADMAP.md).
   A magic number in a comparison is a bug.
 - Each stage is a module with `main()` and `argparse`, run as
   `python -m gsdock.<stage>`.
+- **A path written into `reports/` goes through `common.rel()`** and is
+  repo-relative; a path read back from a report goes through
+  `common.resolve_report_path()`, which also accepts the absolute POSIX
+  and Windows paths that earlier runs wrote. Reports are committed, so an
+  absolute path in one records the operator's home directory and sends the
+  next reader to a file one directory tree over. Paths inside `data/work/`
+  — Vina configs in particular — stay absolute, because Vina resolves them
+  from wherever it is launched.
 - Print one summary line per processed item; prefix warnings with `!!`.
 
 ## Error handling

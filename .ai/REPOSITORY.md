@@ -32,7 +32,7 @@ why — keep that practice; it is how the next reader learns the trap.
 
 | File | Responsibility |
 |---|---|
-| `common.py` | Paths, cached HTTP (`http_json`, `http_text`), `FetchError`, `Provenance`, config loading. **Imports no other gsdock module.** |
+| `common.py` | Paths, cached HTTP (`http_json`, `http_text`), `FetchError`, `Provenance`, config loading, and the report-path pair `rel` / `resolve_report_path`. **Imports no other gsdock module.** |
 | `audit.py` | Milestone 2. Discovers structures by UniProt accession via the RCSB search API, pulls entry/entity/instance metadata, filters crystallisation additives (`ADDITIVES`), scores and ranks entities, reconciles declared domain boundaries against the UniProt feature table, checks AlphaFold DB. Writes `reports/AUDIT.md` and `reports/audit.json`. |
 | `fetch.py` | Milestone 3a. Downloads structures and FASTA, extracts a chain limited to a domain span, strips waters/additives, resolves altlocs, renumbers into UniProt coordinates, and **verifies the mapping by sequence identity**. Writes cleaned `.cif`, separate ligand `.pdb`, and `reports/extraction.json`. |
 | `colabfold_input.py` | Milestone 3b. Builds prediction jobs (monomer, heterodimer, homodimer) and **refuses** forbidden, disordered or oversize ones, recording each refusal. Emits ColabFold CSV, AlphaFold Server JSON, per-job FASTA and `run_colabfold.sh`. |

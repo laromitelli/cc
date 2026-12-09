@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
 from typing import Any
@@ -54,6 +53,8 @@ from gsdock.common import (
     Provenance,
     http_text,
     load_targets,
+    rel,
+    resolve_report_path,
 )
 from gsdock.fetch import MIN_SEQ_IDENTITY
 
@@ -307,56 +308,38 @@ def run_vina(
 # --------------------------------------------------------------------------
 
 
-def rel(path: Path | str) -> str:
-    """Path relative to the repo root, so a report is portable.
-
-    Reports are committed. An absolute path in one records the machine that
-    produced it and nothing else -- ``reports/extraction.json`` still holds
-    Windows paths from an earlier run on different hardware.
-    """
-    p = Path(path)
-    try:
-        return str(p.resolve().relative_to(ROOT).as_posix())
-    except ValueError:
-        return str(p)
-
-
 def load_json(path: Path) -> Any:
     if not path.exists():
         raise SystemExit(f"missing {path.relative_to(ROOT)} -- run the earlier stage first")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def file_stem(path: str) -> str:
-    """Last path component without its suffix, for POSIX *and* Windows paths.
-
-    ``reports/extraction.json`` may have been written on either platform, and
-    ``PurePosixPath`` would read a whole backslash path as one filename. The
-    lookup that uses this decides whether a receptor counts as verified, so a
-    silent miss would refuse every receptor for the wrong reason.
-    """
-    name = re.split(r"[\\/]", path)[-1]
-    return name.rsplit(".", 1)[0] if "." in name else name
-
-
 def receptor_path(box: dict[str, Any]) -> Path:
     """Resolve a box's receptor file, wherever the box record was written.
 
-    ``boxes.json`` records an absolute path. Re-run the pipeline on another
-    machine and that path is someone else's; the file itself is always at
-    ``data/work/<target>/<stem>.cif``, so fall back to that.
+    Boxes written before paths were made repo-relative hold an absolute
+    path belonging to another machine; the file itself is always under
+    ``data/work/<target>/``.
     """
-    raw = Path(box["receptor"])
-    if raw.exists():
-        return raw
-    return WORK_DIR / box["target"] / f"{file_stem(box['receptor'])}.cif"
+    return resolve_report_path(
+        box["receptor"], default_dir=WORK_DIR / box["target"]
+    )
 
 
 def verified_receptors() -> dict[str, dict[str, Any]]:
-    """Index reports/extraction.json by receptor file stem, keeping the gate."""
+    """Index reports/extraction.json by receptor file stem, keeping the gate.
+
+    The stem is taken from the resolved path rather than from the recorded
+    string, so a report written on another platform still matches. This
+    lookup decides whether a receptor counts as sequence-verified, and a
+    silent miss would refuse every receptor for the wrong reason.
+    """
     out: dict[str, dict[str, Any]] = {}
     for rec in load_json(REPORT_DIR / "extraction.json"):
-        out[file_stem(rec["path"])] = rec
+        resolved = resolve_report_path(
+            rec["path"], default_dir=WORK_DIR / rec["target"]
+        )
+        out[resolved.stem] = rec
     return out
 
 

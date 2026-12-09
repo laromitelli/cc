@@ -2,7 +2,7 @@
   {
     "target": "FXR",
     "name": "6A5Y_A_LBD_9R0",
-    "receptor": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/FXR/6A5Y_A_LBD.cif",
+    "receptor": "data/work/FXR/6A5Y_A_LBD.cif",
     "center": [
       7.651999999999999,
       30.2045,
@@ -98,12 +98,12 @@
     ],
     "native_ligand": "9R0",
     "warnings": [],
-    "config": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/FXR/6A5Y_A_LBD_9R0_vina.conf"
+    "config": "data/work/FXR/6A5Y_A_LBD_9R0_vina.conf"
   },
   {
     "target": "LXRA",
     "name": "5HJS_A_LBD_668",
-    "receptor": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/LXRA/5HJS_A_LBD.cif",
+    "receptor": "data/work/LXRA/5HJS_A_LBD.cif",
     "center": [
       21.133000000000003,
       -15.027,
@@ -180,12 +180,12 @@
     ],
     "native_ligand": "668",
     "warnings": [],
-    "config": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/LXRA/5HJS_A_LBD_668_vina.conf"
+    "config": "data/work/LXRA/5HJS_A_LBD_668_vina.conf"
   },
   {
     "target": "LXRB",
     "name": "5I4V_A_LBD_67S",
-    "receptor": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/LXRB/5I4V_A_LBD.cif",
+    "receptor": "data/work/LXRB/5I4V_A_LBD.cif",
     "center": [
       -6.3105,
       7.2015,
@@ -289,12 +289,12 @@
     ],
     "native_ligand": "67S",
     "warnings": [],
-    "config": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/LXRB/5I4V_A_LBD_67S_vina.conf"
+    "config": "data/work/LXRB/5I4V_A_LBD_67S_vina.conf"
   },
   {
     "target": "RXRA",
     "name": "6LB4_A_LBD_E8L",
-    "receptor": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/RXRA/6LB4_A_LBD.cif",
+    "receptor": "data/work/RXRA/6LB4_A_LBD.cif",
     "center": [
       3.7650000000000006,
       -19.113500000000002,
@@ -388,6 +388,6 @@
     ],
     "native_ligand": "E8L",
     "warnings": [],
-    "config": "/Users/luca/Library/Application Support/Claude/scratch-workspaces/992c79fc-75e2-4e6d-8672-28cb8cb937a0/9169fff2-8f7c-4304-86ec-a8cc5d0ad369/scratch-2026-12-09-6cb91d/cc/data/work/RXRA/6LB4_A_LBD_E8L_vina.conf"
+    "config": "data/work/RXRA/6LB4_A_LBD_E8L_vina.conf"
   }
 ]
