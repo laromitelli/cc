@@ -207,11 +207,15 @@ that distinguish an agonist from an antagonist.
 
 The scorecard, carrying the pharmacology rather than ignoring it:
 
-| Target | Desired direction | Why |
-|---|---|---|
-| FXR | **agonist** | represses CYP7A1 via SHP, remodels the bile-acid pool, lowers cholesterol saturation index — the best-supported anti-lithogenic axis |
-| LXRα/β | **antagonist / inverse agonist at the hepatic receptor** | LXR agonism upregulates ABCG5/G8 and *raises* biliary cholesterol secretion, which is **pro-lithogenic**. An LXR agonist hit is a negative result for this project, not a positive one. Intestine-restricted agonism is the alternative hypothesis and needs a selectivity criterion, not just affinity. |
-| MUC5AC | **assembly inhibition** | no orthosteric pocket exists; the target is the D3 multimerisation and CK dimerisation interfaces, i.e. gel nucleation |
+| Target | Desired direction | Evidence | Why |
+|---|---|---|---|
+| FXR | **agonist** | **strong** | `Fxr−/−` mice are gallstone-susceptible; GW4064 reduced stones in C57L mice by restoring cholesterol solubility (Moschetta *et al.*, *Nat Med* 2004). The primary axis. |
+| LXRα/β | **antagonist — but treat as an ANTI-TARGET** | agonist harm strong; antagonist benefit weak | LXR agonism raises ABCG5/G8 and biliary cholesterol and is pro-lithogenic, so an LXR agonist hit is a *negative* result. But no selective LXR antagonist has been tested in a gallstone model, so "antagonism helps" is a hypothesis, not a result. Full evidence and sources: [`.ai/DOMAIN.md`](../.ai/DOMAIN.md). |
+| MUC5AC | **assembly inhibition** | mechanistic | no orthosteric pocket exists; the target is the D3 multimerisation and CK dimerisation interfaces, i.e. gel nucleation |
+
+**Intestine-restricted LXR agonism was considered and dropped** — no study
+tests it for gallstone susceptibility, so there is no basis for a
+selectivity criterion. Do not reintroduce it without evidence.
 
 **Gate**
 - Every reported hit carries: receptor file + its identity check, box

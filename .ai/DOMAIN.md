@@ -22,7 +22,7 @@ as `direction:` for exactly this reason.
 
 | Target | Gene / UniProt | Direction wanted | Reasoning |
 |---|---|---|---|
-| FXR | `NR1H4` / Q96RI1 | **agonist** | Bile-acid sensor. Agonism represses CYP7A1 via SHP, remodels the bile-acid pool and lowers the cholesterol saturation index. Best-supported anti-lithogenic axis; validated chemotypes exist (obeticholic acid, tropifexor). |
+| FXR | `NR1H4` / Q96RI1 | **agonist** | Bile-acid sensor, and the **best-supported** axis of the three. `Fxr−/−` mice are more gallstone-susceptible on a lithogenic diet, and the agonist GW4064 reduced stone formation in susceptible C57L mice, by restoring cholesterol solubility through increased biliary bile salt and phosphatidylcholine secretion ([Moschetta, Bookout & Mangelsdorf, *Nat Med* 2004](https://www.nature.com/articles/nm1138)). Validated chemotypes exist (obeticholic acid, tropifexor). |
 | LXRα | `NR1H3` / Q13133 | **antagonist / inverse agonist (hepatic)** | See the warning below. |
 | LXRβ | `NR1H2` / P55055 | **antagonist / inverse agonist (hepatic)** | As above. |
 | MUC5AC | `MUC5AC` / P98088 | **assembly inhibition** | Gel-forming mucin; drives mucus nucleation and biliary sludge viscosity. |
@@ -30,18 +30,54 @@ as `direction:` for exactly this reason.
 
 ### ⚠ The LXR direction is counter-intuitive — do not "fix" it
 
-Hepatic LXR **agonism** upregulates ABCG5/ABCG8 and **increases biliary
-cholesterol secretion**, which is classically **pro-lithogenic**. For this
-project an LXR agonist hit is therefore a *negative* result.
+*Resolved 2026-12-09 against the literature. Sources at the end of this
+section.*
 
-An assistant that assumes "agonist = good" because that is the common case
-for nuclear receptors will silently invert the project's conclusion. The
-manifest says `direction: antagonist` deliberately.
+LXR **agonism** upregulates ABCG5/ABCG8 and **increases biliary cholesterol
+secretion**, which is **pro-lithogenic**. For this project an LXR agonist
+hit is therefore a *negative* result. An assistant that assumes
+"agonist = good", as is usual for nuclear receptors, will silently invert
+the project's conclusion. `direction: antagonist` is deliberate.
 
-The live alternative hypothesis is **intestine-restricted LXR agonism**,
-which would need a tissue-selectivity criterion rather than affinity alone.
-TO CONFIRM: which hypothesis this project is actually pursuing — the
-scorecard differs.
+**The two claims have very different support, and the manifest records
+which is which via `evidence:`.**
+
+| Claim | Support |
+|---|---|
+| An LXR **agonist is harmful** here | **Strong.** T0901317 and other agonists raise biliary cholesterol and gallstone prevalence in mice; the effect is abolished in `Abcg5/g8`-null animals. LXR activation sensitises mice to gallbladder cholesterol crystallisation. Human gallstone patients show coordinately elevated LXRα/ABCG5/ABCG8 correlating with cholesterol saturation (small cohort). |
+| An LXR **antagonist is curative** | **Weak.** No selective LXR antagonist or inverse agonist has been tested in a gallstone model. The only supporting datum is baicalin — a non-selective flavonoid that inhibits LXRα and protects mice. Liver-selective inverse agonists exist (SR9243) but were studied in NASH, not lithiasis. |
+
+So the defensible framing is **LXR as an anti-target**: a compound must not
+activate it. Pursuing an LXR antagonist as a therapeutic is a research
+hypothesis, not an established direction — do not write it up as one.
+
+Two further constraints that follow:
+
+- **An ABCG5/G8-independent lithogenic pathway also exists**, so blocking
+  this axis cannot abolish stone formation even if it works.
+- **Intestine-restricted LXR agonism is NOT a live alternative here.** It
+  was considered and dropped: a literature check found no study testing an
+  intestine-targeted LXR agonist for gallstone susceptibility, so there is
+  no evidence base to build a selectivity criterion on. Intestinal
+  cholesterol absorption does influence biliary supersaturation (via
+  NPC1L1), but that argues for a different target, not for this one.
+
+**Isoform note — why LXRβ stays in the target list.** In *mouse* liver,
+hepatic ABCG5/G8 induction depends on LXRα and not LXRβ, which would argue
+for dropping LXRβ. But in *human* liver LXRβ is expressed at comparable or
+higher levels than LXRα, so the rodent logic does not transfer, and both
+isoforms directly regulate ABCG5/G8. Isoform-selective chemistry is
+genuinely hard — the LBDs are highly homologous and even GW3965 and
+BMS-852927 are only β-preferring — so selectivity is a screening criterion
+here, never an assumption.
+
+Sources: [Hepatology 2008, LXR activation sensitises to crystallisation](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/hep.22175) ·
+[JBC, LXR-stimulated cholesterol excretion requires ABCG5/G8](https://www.jbc.org/article/S0021-9258(19)58234-5/fulltext) ·
+[Gastroenterol Res Pract 2020, baicalin and LXRα](https://onlinelibrary.wiley.com/doi/10.1155/2020/1343969) ·
+[J Lipid Res, LXRα/ABCG5/ABCG8 in human gallstone patients](https://www.jlr.org/article/S0022-2275(20)42867-6/fulltext) ·
+[Hepatology 2016, ABCG5/G8-independent pathway](https://pmc.ncbi.nlm.nih.gov/articles/PMC6037420/) ·
+[Repa et al. 2002, ABCG5/G8 are direct LXRα and LXRβ targets](https://pubmed.ncbi.nlm.nih.gov/11901146/?dopt=Abstract) ·
+[JCI, hepatic LXRα in cholesterol homeostasis](https://www.jci.org/articles/view/59817)
 
 ## Nuclear receptor structure (FXR, LXRα/β, RXRα)
 

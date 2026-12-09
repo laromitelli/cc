@@ -27,6 +27,10 @@ targets:
     # (CYP7A1 repression via SHP, bile-acid pool remodelling). This is the
     # best-supported anti-lithogenic axis of the three targets.
     direction: agonist
+    # Fxr-/- mice are gallstone-susceptible on a lithogenic diet, and the
+    # agonist GW4064 reduced stone formation in susceptible C57L mice
+    # (Moschetta, Bookout & Mangelsdorf, Nat Med 2004). The primary axis.
+    evidence: demonstrated_benefit
     structure_strategy: experimental_first
     # Nuclear-receptor LBD pockets are holo-shaped. An apo prediction will
     # systematically under-open the pocket, so experimental LBDs are the
@@ -48,12 +52,28 @@ targets:
     uniprot: Q13133
     organism: 9606
     class: nuclear_receptor
-    # CAUTION, carried through to the scoring stage: hepatic LXR agonism
-    # upregulates ABCG5/ABCG8 and raises biliary cholesterol secretion,
-    # which is pro-lithogenic. Hits are therefore scored for antagonism /
-    # inverse agonism at the hepatic receptor, not agonism. See
-    # docs/ROADMAP.md milestone 4 for how this changes the scorecard.
+    # Direction resolved against the literature on 2026-12-09; see
+    # .ai/DOMAIN.md "The LXR direction" for the full evidence and sources.
+    #
+    # WELL SUPPORTED -- do not agonise:
+    #   LXR agonism raises ABCG5/ABCG8, biliary cholesterol secretion and
+    #   gallstone prevalence in mice (Hepatology 2008 lithogenic-diet
+    #   crystallization; JBC T0901317 study, effect abolished in
+    #   Abcg5/g8-null animals). Human gallstone patients show coordinately
+    #   elevated LXRA/ABCG5/ABCG8 correlating with cholesterol saturation.
+    #
+    # WEAKLY SUPPORTED -- that antagonism HELPS:
+    #   No selective LXR antagonist or inverse agonist has been tested in a
+    #   gallstone model. The only supporting datum is baicalin, a
+    #   non-selective flavonoid, which inhibits LXRA and is protective in
+    #   mice. An ABCG5/G8-INDEPENDENT lithogenic pathway also exists
+    #   (Hepatology 2016), so blocking this axis cannot abolish stones.
+    #
+    # Hence `evidence:` below. Treat LXR primarily as an ANTI-TARGET: the
+    # strong claim is that an LXR agonist is harmful here, not that an LXR
+    # antagonist is curative.
     direction: antagonist
+    evidence: inferred_from_agonist_harm   # not: demonstrated_benefit
     structure_strategy: experimental_first
     domains:
       - {name: NTD_AF1,  start: 1,   end: 95,  ordered: false, druggable: false}
@@ -71,7 +91,24 @@ targets:
     uniprot: P55055
     organism: 9606
     class: nuclear_receptor
+    # LXRB stays in the target list on a species-difference argument, and
+    # this is the one finding from the 2026-12-09 literature check that
+    # changes the target list rather than just annotating it:
+    #
+    #   In MOUSE liver, hepatic ABCG5/G8 induction depends on LXRA, not
+    #   LXRB -- which would argue for dropping LXRB. But in HUMAN liver
+    #   LXRB is expressed at comparable or higher levels than LXRA. The
+    #   rodent isoform logic therefore does NOT transfer, and a
+    #   human-directed programme cannot treat LXRA as the only hepatic
+    #   isoform. Both ABCG5 and ABCG8 are direct targets of both isoforms
+    #   (Repa et al. 2002).
+    #
+    # Practical consequence: isoform-selective chemistry is hard here (the
+    # LBDs are highly homologous; even GW3965 and BMS-852927 are only
+    # beta-preferring, not selective). Selectivity is a screening
+    # criterion, not an assumption.
     direction: antagonist
+    evidence: inferred_from_agonist_harm
     structure_strategy: experimental_first
     domains:
       - {name: NTD_AF1,  start: 1,   end: 100, ordered: false, druggable: false}
@@ -123,6 +160,10 @@ targets:
     #  * Full-length (~5600 aa) prediction is not attempted. Only the
     #    globular modules below are modelled, independently.
     direction: assembly_inhibitor
+    # Mechanistic rationale (mucin gel nucleation and biliary sludge
+    # viscosity), not a tested intervention: no assembly inhibitor has been
+    # shown to prevent gallstones.
+    evidence: mechanistic_hypothesis
     # CORRECTED by the audit run of 2026-12-09. The prior assumption that
     # MUC5AC has no experimental coverage is wrong: the N-terminal assembly
     # region has a 2024-2025 cryo-EM series (D3 assembly, D'D3CysD1, and
