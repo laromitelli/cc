@@ -37,7 +37,7 @@ from typing import Any, Sequence
 import gemmi
 import numpy as np
 
-from gsdock.common import REPORT_DIR, WORK_DIR, Provenance, load_targets
+from gsdock.common import REPORT_DIR, WORK_DIR, Provenance, load_targets, rel
 
 # A cube of 30 A a side is already generous for a small molecule. Beyond
 # ~27000 A^3 Vina's search becomes unreliable at default exhaustiveness.
@@ -356,7 +356,17 @@ def main() -> int:
                 cfg_path = receptor.with_name(f"{box.name}_vina.conf")
                 box.to_vina_config(cfg_path, exhaustiveness=args.exhaustiveness)
                 prov.add_output(cfg_path)
-                all_boxes.append({"target": tid, **asdict(box), "config": str(cfg_path)})
+                # The box's own `receptor` stays absolute: it is written
+                # into the Vina config, which has to resolve from wherever
+                # Vina is launched. Only the committed report is relative.
+                all_boxes.append(
+                    {
+                        "target": tid,
+                        **asdict(box),
+                        "receptor": rel(box.receptor),
+                        "config": rel(cfg_path),
+                    }
+                )
                 flag = "  !! " + "; ".join(box.warnings) if box.warnings else ""
                 print(
                     f"[pockets] {tid:8s} {box.name:34s} {box.source:9s} "

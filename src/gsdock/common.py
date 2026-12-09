@@ -18,6 +18,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import sys
 import time
 from dataclasses import dataclass, field, asdict
@@ -183,6 +184,44 @@ def http_text(url: str, *, use_cache: bool = True, timeout: int = 60, retries: i
 # --------------------------------------------------------------------------
 
 
+def rel(path: str | Path) -> str:
+    """Repo-relative POSIX path, for anything written into ``reports/``.
+
+    Reports are committed, so a path in one is read on machines other than
+    the one that wrote it. An absolute path there records the operator's
+    home directory and nothing of scientific interest, and it sends the
+    next reader looking for a file that does exist -- one directory tree
+    over. Paths outside the repo are returned unchanged, because shortening
+    them would be a lie rather than a convenience.
+    """
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def resolve_report_path(recorded: str, *, default_dir: Path | None = None) -> Path:
+    """Turn a path recorded in a report back into a file on this machine.
+
+    Accepts all three forms a report may hold: a repo-relative path (what
+    ``rel`` writes now), and the absolute POSIX or Windows paths that
+    earlier runs wrote. ``default_dir`` is where to look when only the file
+    name survives -- a path written on another platform cannot be walked,
+    only its last component read.
+    """
+    p = Path(recorded)
+    if p.is_absolute() and p.exists():
+        return p
+    candidate = ROOT / recorded
+    if candidate.exists():
+        return candidate
+    name = re.split(r"[\\/]", recorded)[-1]
+    if default_dir is not None:
+        return default_dir / name
+    return Path(name)
+
+
 def sha256_file(path: str | Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -215,7 +254,7 @@ class Provenance:
     def add_output(self, path: str | Path) -> None:
         p = Path(path)
         if p.exists():
-            self.outputs[str(p.relative_to(ROOT)) if ROOT in p.parents else str(p)] = sha256_file(p)
+            self.outputs[rel(p)] = sha256_file(p)
 
     def note(self, msg: str) -> None:
         self.notes.append(msg)

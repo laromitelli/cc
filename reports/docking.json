@@ -1,0 +1,146 @@
+[
+  {
+    "target": "FXR",
+    "box": "6A5Y_A_LBD_9R0",
+    "ligand_id": "T0901317",
+    "smiles": "O=S(=O)(c1ccccc1)N(CC(F)(F)F)c1ccc(C(O)(C(F)(F)F)C(F)(F)F)cc1",
+    "affinity": -9.939,
+    "n_poses": 9,
+    "pose_file": "data/work/FXR/poses/6A5Y_A_LBD_9R0__T0901317.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "FXR",
+    "box": "6A5Y_A_LBD_9R0",
+    "ligand_id": "chenodeoxycholic_acid",
+    "smiles": "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+    "affinity": -9.541,
+    "n_poses": 10,
+    "pose_file": "data/work/FXR/poses/6A5Y_A_LBD_9R0__chenodeoxycholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "FXR",
+    "box": "6A5Y_A_LBD_9R0",
+    "ligand_id": "obeticholic_acid",
+    "smiles": "CC[C@H]1[C@@H](O)[C@@H]2[C@H](CC[C@]3(C)[C@@H]([C@H](C)CCC(=O)O)CC[C@@H]23)[C@@]2(C)CC[C@@H](O)C[C@@H]12",
+    "affinity": -9.065,
+    "n_poses": 9,
+    "pose_file": "data/work/FXR/poses/6A5Y_A_LBD_9R0__obeticholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRA",
+    "box": "5HJS_A_LBD_668",
+    "ligand_id": "T0901317",
+    "smiles": "O=S(=O)(c1ccccc1)N(CC(F)(F)F)c1ccc(C(O)(C(F)(F)F)C(F)(F)F)cc1",
+    "affinity": -10.45,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRA/poses/5HJS_A_LBD_668__T0901317.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRA",
+    "box": "5HJS_A_LBD_668",
+    "ligand_id": "chenodeoxycholic_acid",
+    "smiles": "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+    "affinity": -9.779,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRA/poses/5HJS_A_LBD_668__chenodeoxycholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRA",
+    "box": "5HJS_A_LBD_668",
+    "ligand_id": "obeticholic_acid",
+    "smiles": "CC[C@H]1[C@@H](O)[C@@H]2[C@H](CC[C@]3(C)[C@@H]([C@H](C)CCC(=O)O)CC[C@@H]23)[C@@]2(C)CC[C@@H](O)C[C@@H]12",
+    "affinity": -8.743,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRA/poses/5HJS_A_LBD_668__obeticholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRB",
+    "box": "5I4V_A_LBD_67S",
+    "ligand_id": "T0901317",
+    "smiles": "O=S(=O)(c1ccccc1)N(CC(F)(F)F)c1ccc(C(O)(C(F)(F)F)C(F)(F)F)cc1",
+    "affinity": -9.871,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRB/poses/5I4V_A_LBD_67S__T0901317.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRB",
+    "box": "5I4V_A_LBD_67S",
+    "ligand_id": "chenodeoxycholic_acid",
+    "smiles": "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+    "affinity": -8.981,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRB/poses/5I4V_A_LBD_67S__chenodeoxycholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "LXRB",
+    "box": "5I4V_A_LBD_67S",
+    "ligand_id": "obeticholic_acid",
+    "smiles": "CC[C@H]1[C@@H](O)[C@@H]2[C@H](CC[C@]3(C)[C@@H]([C@H](C)CCC(=O)O)CC[C@@H]23)[C@@]2(C)CC[C@@H](O)C[C@@H]12",
+    "affinity": -8.143,
+    "n_poses": 10,
+    "pose_file": "data/work/LXRB/poses/5I4V_A_LBD_67S__obeticholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "RXRA",
+    "box": "6LB4_A_LBD_E8L",
+    "ligand_id": "T0901317",
+    "smiles": "O=S(=O)(c1ccccc1)N(CC(F)(F)F)c1ccc(C(O)(C(F)(F)F)C(F)(F)F)cc1",
+    "affinity": -8.683,
+    "n_poses": 10,
+    "pose_file": "data/work/RXRA/poses/6LB4_A_LBD_E8L__T0901317.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "RXRA",
+    "box": "6LB4_A_LBD_E8L",
+    "ligand_id": "chenodeoxycholic_acid",
+    "smiles": "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+    "affinity": -6.916,
+    "n_poses": 10,
+    "pose_file": "data/work/RXRA/poses/6LB4_A_LBD_E8L__chenodeoxycholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  },
+  {
+    "target": "RXRA",
+    "box": "6LB4_A_LBD_E8L",
+    "ligand_id": "obeticholic_acid",
+    "smiles": "CC[C@H]1[C@@H](O)[C@@H]2[C@H](CC[C@]3(C)[C@@H]([C@H](C)CCC(=O)O)CC[C@@H]23)[C@@]2(C)CC[C@@H](O)C[C@@H]12",
+    "affinity": -5.807,
+    "n_poses": 10,
+    "pose_file": "data/work/RXRA/poses/6LB4_A_LBD_E8L__obeticholic_acid.pdbqt",
+    "warnings": [
+      "Vina score ranks poses, not affinities; treat as a prioritised list for assay"
+    ]
+  }
+]

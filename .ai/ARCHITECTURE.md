@@ -32,7 +32,13 @@ src/gsdock/common.py         paths, cached HTTP, provenance  <- depends on nothi
     confidence.py            model assessment   (common)
     pockets.py               box definition     (common)
     ligands.py               ligand filtering   (common)
+    docking.py               redock gate + screen (common, fetch)
 ```
+
+`docking.py` imports `MIN_SEQ_IDENTITY` from `fetch.py` rather than
+restating it: the receptor-verification threshold must have exactly one
+definition, or a receptor could be refused by one stage and docked by
+another.
 
 **`common.py` must not import any other `gsdock` module.** Everything else
 may import `common`. Stages are otherwise independent and communicate
@@ -80,6 +86,14 @@ consequences recorded in [../docs/ROADMAP.md](../docs/ROADMAP.md).
   A magic number in a comparison is a bug.
 - Each stage is a module with `main()` and `argparse`, run as
   `python -m gsdock.<stage>`.
+- **A path written into `reports/` goes through `common.rel()`** and is
+  repo-relative; a path read back from a report goes through
+  `common.resolve_report_path()`, which also accepts the absolute POSIX
+  and Windows paths that earlier runs wrote. Reports are committed, so an
+  absolute path in one records the operator's home directory and sends the
+  next reader to a file one directory tree over. Paths inside `data/work/`
+  — Vina configs in particular — stay absolute, because Vina resolves them
+  from wherever it is launched.
 - Print one summary line per processed item; prefix warnings with `!!`.
 
 ## Error handling
@@ -101,7 +115,13 @@ python -m gsdock.colabfold_input          # build prediction jobs
 python -m gsdock.confidence <results_dir> # assess predicted models
 python -m gsdock.pockets                  # docking boxes
 python -m gsdock.ligands --calibrate-only # check filters before screening
+python -m gsdock.docking                  # redock gate (exit 1 if any fails)
+python -m gsdock.docking <library.sdf>    # gate, then screen what passed
 ```
+
+`docking.py` exits non-zero when any redock fails, so it can gate a
+script. Docking tools are imported inside the functions that use them, so
+the other stages keep running on a machine with no Vina or Meeko.
 
 Run with `PYTHONPATH=src`, or install the package. There is currently **no
 `pyproject.toml`** — TO CONFIRM whether to add one and make `gsdock`

@@ -1,0 +1,31 @@
+{
+  "stage": "pockets",
+  "started_utc": "2026-12-09T20:39:29.168695+00:00",
+  "finished_utc": "2026-12-09T20:39:29.212891+00:00",
+  "inputs": {},
+  "outputs": {
+    "data/work/FXR/6A5Y_A_LBD_9R0_vina.conf": "cd71f217001f84013ef02e3988d4cad130e34ca0e697c31472d7fb1f874b6ba2",
+    "data/work/LXRA/5HJS_A_LBD_668_vina.conf": "a89625bccb730efb2c52902cad9a87ef81f4b30cdd402a88028204bbf60b9dcd",
+    "data/work/LXRB/5I4V_A_LBD_67S_vina.conf": "e062565ad6bbbeed1e76e2880b467fd4a1101a54059237f6963a10c6c9e46bb1",
+    "data/work/RXRA/6LB4_A_LBD_E8L_vina.conf": "d2d1c17e7d0c5a1782a35692caeaddaadc177679ca0edd523ef6382c6537f7db",
+    "reports/boxes.json": "79d636e1176feaf6cf804f90ce09656f52683ebc782ec98fd1b0db4174fab852"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ]
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "requests": "2.34.2"
+  },
+  "notes": [
+    "9GVJ_A_D1_D2_Dp_D3_assembly.cif: no co-crystal ligand and no fpocket run -- this receptor needs a residue-defined site (interface work)"
+  ],
+  "failures": []
+}

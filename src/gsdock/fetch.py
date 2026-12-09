@@ -38,6 +38,7 @@ from gsdock.common import (
     Provenance,
     http_text,
     load_targets,
+    rel,
 )
 
 RCSB_FILES = "https://files.rcsb.org/download"
@@ -499,7 +500,7 @@ def main() -> int:
                     prov.fail(f"{key}/{dom['name']}: {exc}")
                     continue
                 prov.add_output(path)
-                reports.append({"target": tid, **r.__dict__, "path": str(path)})
+                reports.append({"target": tid, **r.__dict__, "path": rel(path)})
                 flag = "  !! " + "; ".join(r.warnings) if r.warnings else ""
                 ident = f"{r.seq_identity:.1%}" if r.seq_identity is not None else "n/a"
                 print(

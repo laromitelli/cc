@@ -1,0 +1,29 @@
+{
+  "stage": "audit",
+  "started_utc": "2026-12-09T20:38:08.223162+00:00",
+  "finished_utc": "2026-12-09T20:39:16.967923+00:00",
+  "inputs": {},
+  "outputs": {
+    "reports/audit.json": "e9a53c5ee2d24d06335ee21c424749aab7e30682996b7ca7c74a8f47a2e36b9c",
+    "reports/AUDIT.md": "5382296e765de9dcde63b3218e50ddaaee38f81a86fcbeefeb992bc36fc1128b"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ],
+    "max_entities": 300
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "requests": "2.34.2"
+  },
+  "notes": [
+    "MUC5AC: Druggable domain 'D4_B_C_CK_dimer' has no experimental entity covering >=60% of it -- prediction required for this domain."
+  ],
+  "failures": []
+}
