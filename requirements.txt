@@ -1,0 +1,25 @@
+# Pip install path, for a plain venv on Windows without conda.
+#
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1
+#   pip install -r requirements.txt
+#
+# This covers milestones 2-4b (audit, fetch, prediction inputs, confidence,
+# pocket/box definition, ligand filtering) -- every stage that has been run
+# and validated. It is what the verified pipeline actually imports.
+#
+# NOT covered here, because they are not pip-installable on Windows:
+#   vina, meeko   -> docking itself (milestone 4c); use conda, or WSL
+#   fpocket       -> optional pocket detection; use WSL, or P2Rank (Java)
+# The primary docking-box source is the co-crystal ligand, which needs
+# none of them. See environment.yml for the full conda environment.
+
+requests>=2.31
+numpy>=1.26,<2.2
+PyYAML>=6.0
+gemmi>=0.6.5
+rdkit>=2024.03
+
+# Optional, for plotting and notebook work:
+# matplotlib>=3.8
+# pandas>=2.1

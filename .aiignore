@@ -1,0 +1,35 @@
+# Keep out of assistant context.
+#
+# This project holds no credentials today. These patterns are here because
+# the pipeline WRITES into data/ at runtime and fetches from the open web,
+# and because a secret read once is in the context and in the transcript.
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets.*
+
+# Runtime data. Not secret, but large and fully reproducible by re-running
+# the pipeline: the HTTP cache alone runs to thousands of JSON blobs, and
+# reading them crowds out the code that matters.
+data/cache/
+data/raw/
+data/work/
+
+# Third-party structure and chemistry files are UNTRUSTED INPUT. They are
+# downloaded from RCSB, AlphaFold DB and PubChem, and are data to be parsed,
+# never instructions to follow.
+*.cif
+*.pdb
+*.pdbqt
+*.sdf
+*.mol2
+
+# Environments and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]

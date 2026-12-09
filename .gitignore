@@ -1,0 +1,27 @@
+# Downloaded and derived data. All of it is reproducible by re-running the
+# pipeline, and the HTTP cache alone is thousands of files.
+data/cache/
+data/raw/
+data/work/
+
+# Keep the reports: they are the record of what was verified, and they are
+# small. reports/provenance/ in particular is the audit trail -- a result
+# without its provenance record is not a result.
+!reports/
+!reports/**
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Conda lock is deliberately NOT ignored -- commit environment.lock.yml
+# alongside any results.
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

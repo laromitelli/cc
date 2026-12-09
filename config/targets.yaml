@@ -1,0 +1,156 @@
+# Target manifest for the gallstone druggability workflow.
+#
+# This file is the ONLY place where target identity is declared by hand.
+# Everything downstream (audit, fetch, prediction inputs, docking) derives
+# from it. UniProt accessions here are asserted; PDB identifiers are NOT
+# asserted anywhere in this repo -- they are discovered at runtime by
+# src/gsdock/audit.py querying the RCSB search API by UniProt accession,
+# so that no hand-typed (and therefore possibly wrong) PDB code can enter
+# the pipeline.
+#
+# Domain boundaries use UniProt canonical numbering. They are a starting
+# hypothesis: audit.py cross-checks them against UniProt's own feature
+# table and reports disagreements rather than silently trusting them.
+
+project: gallstone-druggability
+uniprot_release_pin: null   # filled in by audit.py on first successful run
+
+targets:
+
+  - id: FXR
+    label: Farnesoid X receptor
+    gene: NR1H4
+    uniprot: Q96RI1
+    organism: 9606
+    class: nuclear_receptor
+    # Hypothesis: FXR agonism lowers biliary cholesterol saturation index
+    # (CYP7A1 repression via SHP, bile-acid pool remodelling). This is the
+    # best-supported anti-lithogenic axis of the three targets.
+    direction: agonist
+    structure_strategy: experimental_first
+    # Nuclear-receptor LBD pockets are holo-shaped. An apo prediction will
+    # systematically under-open the pocket, so experimental LBDs are the
+    # docking substrate and AlphaFold is used only for missing context.
+    domains:
+      - {name: NTD_AF1,  start: 1,   end: 120, ordered: false, druggable: false}
+      - {name: DBD,      start: 121, end: 196, ordered: true,  druggable: false}
+      - {name: hinge,    start: 197, end: 245, ordered: false, druggable: false}
+      - {name: LBD,      start: 246, end: 486, ordered: true,  druggable: true}
+    sites:
+      - {name: orthosteric_pocket, kind: orthosteric, within_domain: LBD}
+      - {name: af2_coactivator_groove, kind: ppi, within_domain: LBD}
+      - {name: rxr_heterodimer_interface, kind: ppi, within_domain: LBD}
+    partners: [RXRA]
+
+  - id: LXRA
+    label: Liver X receptor alpha
+    gene: NR1H3
+    uniprot: Q13133
+    organism: 9606
+    class: nuclear_receptor
+    # CAUTION, carried through to the scoring stage: hepatic LXR agonism
+    # upregulates ABCG5/ABCG8 and raises biliary cholesterol secretion,
+    # which is pro-lithogenic. Hits are therefore scored for antagonism /
+    # inverse agonism at the hepatic receptor, not agonism. See
+    # docs/ROADMAP.md milestone 4 for how this changes the scorecard.
+    direction: antagonist
+    structure_strategy: experimental_first
+    domains:
+      - {name: NTD_AF1,  start: 1,   end: 95,  ordered: false, druggable: false}
+      - {name: DBD,      start: 96,  end: 170, ordered: true,  druggable: false}
+      - {name: hinge,    start: 171, end: 205, ordered: false, druggable: false}
+      - {name: LBD,      start: 206, end: 447, ordered: true,  druggable: true}
+    sites:
+      - {name: orthosteric_pocket, kind: orthosteric, within_domain: LBD}
+      - {name: af2_coactivator_groove, kind: ppi, within_domain: LBD}
+    partners: [RXRA]
+
+  - id: LXRB
+    label: Liver X receptor beta
+    gene: NR1H2
+    uniprot: P55055
+    organism: 9606
+    class: nuclear_receptor
+    direction: antagonist
+    structure_strategy: experimental_first
+    domains:
+      - {name: NTD_AF1,  start: 1,   end: 100, ordered: false, druggable: false}
+      - {name: DBD,      start: 101, end: 175, ordered: true,  druggable: false}
+      - {name: hinge,    start: 176, end: 215, ordered: false, druggable: false}
+      # End corrected 461 -> 460 by the audit run of 2026-12-09: UniProt
+      # canonical P55055 is 460 aa. The original value came from memory.
+      - {name: LBD,      start: 216, end: 460, ordered: true,  druggable: true}
+    sites:
+      - {name: orthosteric_pocket, kind: orthosteric, within_domain: LBD}
+      - {name: af2_coactivator_groove, kind: ppi, within_domain: LBD}
+    partners: [RXRA]
+
+  - id: RXRA
+    label: Retinoid X receptor alpha (obligate heterodimer partner)
+    gene: RXRA
+    uniprot: P19793
+    organism: 9606
+    class: nuclear_receptor
+    # Not a primary target. Present because FXR and LXR are obligate RXR
+    # heterodimers; any LBD model or docking box that ignores RXR ignores
+    # the interface that sets H12 position.
+    role: partner
+    direction: none
+    structure_strategy: experimental_first
+    domains:
+      - {name: DBD, start: 135, end: 210, ordered: true,  druggable: false}
+      - {name: LBD, start: 229, end: 462, ordered: true,  druggable: true}
+    sites: []
+    partners: [FXR, LXRA, LXRB]
+
+  - id: MUC5AC
+    label: Mucin-5AC, oligomeric mucus/gel-forming
+    gene: MUC5AC
+    uniprot: P98088
+    organism: 9606
+    class: gel_forming_mucin
+    # Hypothesis: MUC5AC drives mucus gel nucleation and biliary sludge
+    # viscosity, so blocking gel ASSEMBLY (not a classical orthosteric
+    # pocket -- there isn't one) is the intervention point.
+    #
+    # Hard limitations, enforced in code rather than left as prose:
+    #  * The central PTS region is intrinsically disordered AND densely
+    #    O-glycosylated. In vivo it is a glycan brush. Predicted
+    #    coordinates there are not a usable docking surface and
+    #    pockets.py refuses to run on PTS-overlapping regions.
+    #  * AlphaFold models the naked polypeptide. Every O-glycan is absent,
+    #    so any surface in or near PTS is an artifact of deglycosylation.
+    #  * Full-length (~5600 aa) prediction is not attempted. Only the
+    #    globular modules below are modelled, independently.
+    direction: assembly_inhibitor
+    # CORRECTED by the audit run of 2026-12-09. The prior assumption that
+    # MUC5AC has no experimental coverage is wrong: the N-terminal assembly
+    # region has a 2024-2025 cryo-EM series (D3 assembly, D'D3CysD1, and
+    # residues 28-1483 of the intact N-terminus, best 2.91 A), including
+    # disease-associated SNP variants. The C-terminal CK dimerisation
+    # module remains unsolved and is the only part that needs prediction.
+    structure_strategy: experimental_nterm_predicted_cterm
+    domains:
+      # Boundaries below are taken from the UniProt P98088 feature table as
+      # read by the audit, not from memory.
+      #   VWFD1 79-249 | TIL1 338-394 | VWFC1 394-465 | VWFD2 432-607
+      #   TIL2 704-761 | TIL3 818-863 | VWFD3 901-1072
+      - {name: D1_D2_Dp_D3_assembly, start: 27,   end: 1486, ordered: true,  druggable: true}
+      # UniProt annotates 1383-4731 as "9 X Cys-rich subdomain repeats":
+      # the CysD subdomains are INTERLEAVED with the PTS tandem repeats
+      # (107x, 17x, 34x and 58x copies of T-T-S-T-T-S-A-P), not a separate
+      # downstream cluster. Treating them as one forbidden block is the
+      # honest representation; isolating a single CysD for modelling is a
+      # deliberate, separately justified act, not a default.
+      - {name: PTS_CysD_interleaved, start: 1487, end: 4849, ordered: false, druggable: false}
+      #   VWFC2 4852-4918 | VWFD4 4919-5103 | VWFC3 5276-5345
+      #   VWFC4 5381-5448 | CTCK 5532-5620
+      - {name: D4_B_C_CK_dimer,      start: 4852, end: 5620, ordered: true,  druggable: true}
+    sites:
+      - {name: d3_multimerisation_interface, kind: ppi, within_domain: D1_D2_Dp_D3_assembly}
+      - {name: ck_dimerisation_interface, kind: ppi, within_domain: D4_B_C_CK_dimer}
+    forbidden_regions:
+      # pockets.py and docking refuse to operate here: every surface in this
+      # span is an artifact of modelling a naked, deglycosylated backbone.
+      - PTS_CysD_interleaved
+    partners: [MUC5AC]   # homo-oligomer

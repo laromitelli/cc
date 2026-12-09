@@ -1,0 +1,23 @@
+{
+  "stage": "audit",
+  "started_utc": "2026-12-09T11:25:53.575449+00:00",
+  "finished_utc": "2026-12-09T11:26:01.126967+00:00",
+  "inputs": {},
+  "outputs": {
+    "reports\\audit.json": "5a73f548c51de5a622ad8cbb562cd8af15fbdce359934c1736959715ba283686",
+    "reports\\AUDIT.md": "a4911f1ba3afc46b90b6de917a32d7bfc8ed929ac9e3ab04a1d3fef2bc529354"
+  },
+  "parameters": {
+    "targets": [
+      "FXR"
+    ],
+    "max_entities": 12
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [],
+  "failures": []
+}

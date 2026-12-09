@@ -1,0 +1,55 @@
+# Conda environment for the gallstone druggability pipeline.
+#
+#   conda env create -f environment.yml
+#   conda activate gsdock
+#
+# Hardware assumption: CPU-only Windows workstation. Structure prediction
+# runs in the cloud (ColabFold notebook / AlphaFold Server); everything
+# here runs locally.
+#
+# Pinned to minor versions: reproducibility matters more than being current.
+# Record the exact solve with `conda env export > environment.lock.yml`
+# after creating, and commit that alongside results.
+
+name: gsdock
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.11
+
+  # --- core -------------------------------------------------------------
+  - numpy>=1.26,<2.2
+  - pandas>=2.1
+  - pyyaml>=6.0
+  - requests>=2.31
+
+  # --- structural bioinformatics ----------------------------------------
+  - gemmi>=0.6.5          # mmCIF/PDB I/O, renumbering, chain surgery
+  - biopython>=1.83       # sequence utilities, alignment
+  - mdanalysis>=2.7       # trajectory/geometry analysis if MD is added later
+
+  # --- cheminformatics --------------------------------------------------
+  - rdkit>=2024.03        # descriptors, QED, PAINS/Brenk, conformers
+  - openbabel>=3.1        # format conversion fallback
+
+  # --- docking ----------------------------------------------------------
+  - vina>=1.2.5           # AutoDock Vina (python bindings + binary)
+  - meeko>=0.5            # receptor/ligand -> PDBQT, RDKit-native
+  # fpocket is Linux/macOS-friendly; on Windows run it under WSL or use
+  # P2Rank (Java) instead. Both are optional: the primary box source is
+  # the co-crystal ligand, which needs neither.
+  - fpocket              # [linux, osx]
+  - openjdk>=17          # for P2Rank
+
+  # --- reporting --------------------------------------------------------
+  - matplotlib>=3.8
+  - jupyterlab>=4.0
+
+  - pip
+  - pip:
+      # ProLIF for protein-ligand interaction fingerprints (pose analysis)
+      - prolif>=2.0
+      # PDBFixer-style cleanup if missing loops need rebuilding
+      - pdbfixer>=1.9

@@ -1,0 +1,50 @@
+{
+  "stage": "colabfold_input",
+  "started_utc": "2026-12-09T11:35:23.790785+00:00",
+  "finished_utc": "2026-12-09T11:35:23.878749+00:00",
+  "inputs": {},
+  "outputs": {
+    "data\\work\\prediction\\colabfold_jobs.csv": "916fea0f8590b9bcbbda94ea8e699e80b3df90e47f9a7dfff66f96806ed21dc2",
+    "data\\work\\prediction\\alphafold_server_jobs.json": "c12a45ab6c025bec7a79d18a136a4f1afe76b7c471cf5512454962c95e9b317f",
+    "data\\work\\prediction\\fasta\\FXR_DBD.fasta": "a2d38aa2d04329ddaf012593cac9bf4130d3724df2454c1afb817e3a3299feb2",
+    "data\\work\\prediction\\fasta\\FXR_LBD.fasta": "b1bcf1e4e8a572d3d449cc5765dde6fe4977538657a28eef32a887c7da09f19a",
+    "data\\work\\prediction\\fasta\\FXR_LBD__RXRA_LBD.fasta": "92a117946511fe944273807e22dc9fd16ae0a56319f160b4ad808413b1db9928",
+    "data\\work\\prediction\\fasta\\LXRA_DBD.fasta": "d38f67deb3e54ee9af08a31d6b89706636e0e0ca91ab197d6558bd1aee4de9b5",
+    "data\\work\\prediction\\fasta\\LXRA_LBD.fasta": "ff7796becff79dbac1c3dcca38b241dd8958655a0b148c7be4793f0a2f523da5",
+    "data\\work\\prediction\\fasta\\LXRA_LBD__RXRA_LBD.fasta": "86c8e51a4ce0290f88d23d7bee4c6a5d5983911e013f30f7eae954d1da91305f",
+    "data\\work\\prediction\\fasta\\LXRB_DBD.fasta": "4dccbd0467eb732a0c58ce0c65238c731d2568bf96c60a71e687c5ded519ce8f",
+    "data\\work\\prediction\\fasta\\LXRB_LBD.fasta": "be7a6b3200bfe1b737e8f202ab2215d3d6aa02010c87f83a3d51d18c04f42b07",
+    "data\\work\\prediction\\fasta\\LXRB_LBD__RXRA_LBD.fasta": "53efc84078ab9211d8a540fd5abdadc2198c2dc428a6310ea7cf9afbb1ea0dd7",
+    "data\\work\\prediction\\fasta\\RXRA_DBD.fasta": "e263a6c704ac605738cd77f3aae6db8d0d560e9771c8da151e8ab6789c8d79b0",
+    "data\\work\\prediction\\fasta\\RXRA_LBD.fasta": "cbffe0f6a654f01a156b80d2c08dec0e64288d5a61b9cb08f8286293106edaff",
+    "data\\work\\prediction\\fasta\\MUC5AC_D4_B_C_CK_dimer.fasta": "054ee0818a3f839dc27b8835fad85061a074ada55583b2fb9281d4f06242943b",
+    "data\\work\\prediction\\fasta\\MUC5AC_D4_B_C_CK_dimer_homodimer.fasta": "2f6a4db6478c3506fcb94576038498a78ee7e190ef6ac2b942dd2471c5ec3493",
+    "data\\work\\prediction\\run_colabfold.sh": "3d63d13a85e40bfb8597a0ebbb82a1847ccf954421409b0657100e969915c812",
+    "data\\work\\prediction\\prediction_manifest.json": "4f4a8386d527372c195e9dfaef9c46e848b071d0f6c4c53e6cd25dea21384728"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [
+    "FXR/NTD_AF1: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "FXR/hinge: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "LXRA/NTD_AF1: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "LXRA/hinge: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "LXRB/NTD_AF1: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "LXRB/hinge: refused -- annotated as not ordered; prediction would yield low-pLDDT coil",
+    "MUC5AC/D1_D2_Dp_D3_assembly: refused -- 1460 aa exceeds MAX_JOB_LENGTH=1400; split into sub-domains or pass --allow-oversize with a reason",
+    "MUC5AC/PTS_CysD_interleaved: refused -- listed in forbidden_regions (disordered and/or densely O-glycosylated; a predicted backbone there is not a usable surface)"
+  ],
+  "failures": []
+}

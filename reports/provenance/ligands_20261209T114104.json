@@ -1,0 +1,33 @@
+{
+  "stage": "ligands",
+  "started_utc": "2026-12-09T11:41:04.097704+00:00",
+  "finished_utc": "2026-12-09T11:41:05.870838+00:00",
+  "inputs": {},
+  "outputs": {
+    "data\\work\\ligands\\calibration.json": "48c09e6ef3c36003a88f261815d9bfebb3045d556e2776292d30a42be128f6a5"
+  },
+  "parameters": {
+    "rules": {
+      "mw_min": 180.0,
+      "mw_max": 600.0,
+      "clogp_max": 6.0,
+      "hbd_max": 5,
+      "hba_max": 10,
+      "tpsa_max": 140.0,
+      "rotb_max": 10,
+      "heavy_min": 12,
+      "heavy_max": 45,
+      "qed_min": 0.25
+    },
+    "library": null
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [
+    "2/5 known actives were flagged by the current rules -- loosen the rules or accept that this chemotype breaks them"
+  ],
+  "failures": []
+}

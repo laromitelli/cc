@@ -1,0 +1,41 @@
+{
+  "stage": "fetch",
+  "started_utc": "2026-12-09T11:33:49.578449+00:00",
+  "finished_utc": "2026-12-09T11:33:49.884108+00:00",
+  "inputs": {},
+  "outputs": {
+    "data\\work\\FXR\\fasta\\FXR_DBD.fasta": "c2f71b28763e3b88cb813cd8d0278febd90d8f9dccf36eeb119ede10924bed55",
+    "data\\work\\FXR\\fasta\\FXR_LBD.fasta": "c5c0a0c393b75f79acc5aa9fc1fa7724bc25ae08479f7b282954d9b30d8eebb1",
+    "data\\work\\FXR\\6A5Y_A_LBD.cif": "bcd121d48a1cda5dd3553aa6bddd853f746aeb0bb01c73b91348e02dd62a31a5",
+    "data\\work\\LXRA\\fasta\\LXRA_DBD.fasta": "16ad3a6a805cbdbd662794a85c664dd87d0a9f9f19058864bcb945a822ba1f1c",
+    "data\\work\\LXRA\\fasta\\LXRA_LBD.fasta": "b9f0feace09f92ab3f6c8e0ca93c990b9c3660f8b306e4bb7ca9bff3a72b1642",
+    "data\\work\\LXRA\\5HJS_A_LBD.cif": "e97f8760f7839762f7e34e10971b6a0b53c603632675ce45f567317e187e4a6b",
+    "data\\work\\LXRB\\fasta\\LXRB_DBD.fasta": "864b88df2382a236e8da9ed053c1175100eecce52c01a85019b08ec917a18b98",
+    "data\\work\\LXRB\\fasta\\LXRB_LBD.fasta": "5de3728dc42186f06bfb33455f52fe3a285dc868a61670c8c4ef54953a7fe607",
+    "data\\work\\LXRB\\5I4V_A_LBD.cif": "22ddcd69131e73d9770553da790dd189c3f52e9277ea3e2903f537f10cbc4041",
+    "data\\work\\RXRA\\fasta\\RXRA_DBD.fasta": "7dd10a5f8d17c3977774bb83e76f48fbda92a5cc8b26dce8ab83ce2428db6c7d",
+    "data\\work\\RXRA\\fasta\\RXRA_LBD.fasta": "8f94d51a4795dc2cf26290041a402e771e04e1456507c95ec4d153b5456601d9",
+    "data\\work\\RXRA\\6LB4_A_LBD.cif": "5ef13716630863e5d736361a81143fc1e46f18b57f2745cb9eeb275bec4323d0",
+    "data\\work\\MUC5AC\\fasta\\MUC5AC_D1_D2_Dp_D3_assembly.fasta": "c84498d5b8dfe7ab1e99a6d8bd65b087435cdaf422b0ea5a0543c3a17991dfba",
+    "data\\work\\MUC5AC\\9GVJ_A_D1_D2_Dp_D3_assembly.cif": "0e8b07063338b6010b81ccd8cc9464a346d3a134b4d248a5c462425cff8be8f9",
+    "data\\work\\MUC5AC\\fasta\\MUC5AC_D4_B_C_CK_dimer.fasta": "707a70140375383ad029aa2ad550d67a8d4884d3cf5d95a7cedabe5346764a18",
+    "reports\\extraction.json": "a7fead742a0596cb07ab1be869d20759ebf71dbc722082bb6ff38444b929192c"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ],
+    "top": 1
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [],
+  "failures": []
+}

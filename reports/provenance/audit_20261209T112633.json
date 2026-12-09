@@ -1,0 +1,30 @@
+{
+  "stage": "audit",
+  "started_utc": "2026-12-09T11:26:33.922246+00:00",
+  "finished_utc": "2026-12-09T11:27:51.916891+00:00",
+  "inputs": {},
+  "outputs": {
+    "reports\\audit.json": "cdc191922de0ec24883df2a6b839dee4796ee8b82bcec67974e5745d98b51492",
+    "reports\\AUDIT.md": "78690a9b4a3d8c1200784e7fd546a8c7af3ab36a395d271b4339ce7348d2b09b"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ],
+    "max_entities": 45
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [
+    "MUC5AC: Druggable domain 'CysD_cluster' has no experimental entity covering >=60% of it -- prediction required for this domain.",
+    "MUC5AC: Druggable domain 'D4_B_C_CK_dimer' has no experimental entity covering >=60% of it -- prediction required for this domain."
+  ],
+  "failures": []
+}

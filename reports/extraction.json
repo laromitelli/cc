@@ -1,0 +1,192 @@
+[
+  {
+    "target": "FXR",
+    "pdb_id": "6A5Y",
+    "chain": "A",
+    "domain": "LBD",
+    "uniprot_range": [
+      246,
+      486
+    ],
+    "residues_kept": 228,
+    "residues_expected": 241,
+    "waters_removed": 81,
+    "additives_removed": 3,
+    "altloc_resolved": 36,
+    "ligands_extracted": [
+      "9R0"
+    ],
+    "gaps": [
+      [
+        246,
+        257
+      ],
+      [
+        486,
+        486
+      ]
+    ],
+    "warnings": [
+      "author numbering renumbered by +14 (verified 99.1% identity)",
+      "1 gap(s) of >=5 residues: [(246, 257)] -- loop modelling needed if any borders the pocket"
+    ],
+    "numbering_offset": 14,
+    "seq_identity": 0.9912,
+    "numbering_verified": true,
+    "path": "C:\\Users\\luca.romitelli\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\ea65bea6-d529-445e-a9e6-c1e0d61b3350\\84b260e5-ba09-4c52-a3ef-51ebb715162f\\scratch-2026-12-09-889a68\\data\\work\\FXR\\6A5Y_A_LBD.cif"
+  },
+  {
+    "target": "LXRA",
+    "pdb_id": "5HJS",
+    "chain": "A",
+    "domain": "LBD",
+    "uniprot_range": [
+      206,
+      447
+    ],
+    "residues_kept": 225,
+    "residues_expected": 242,
+    "waters_removed": 328,
+    "additives_removed": 2,
+    "altloc_resolved": 16,
+    "ligands_extracted": [
+      "668"
+    ],
+    "gaps": [
+      [
+        223,
+        232
+      ],
+      [
+        240,
+        245
+      ],
+      [
+        447,
+        447
+      ]
+    ],
+    "warnings": [
+      "author numbering renumbered by +164 (verified 100.0% identity)",
+      "2 gap(s) of >=5 residues: [(223, 232), (240, 245)] -- loop modelling needed if any borders the pocket"
+    ],
+    "numbering_offset": 164,
+    "seq_identity": 1.0,
+    "numbering_verified": true,
+    "path": "C:\\Users\\luca.romitelli\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\ea65bea6-d529-445e-a9e6-c1e0d61b3350\\84b260e5-ba09-4c52-a3ef-51ebb715162f\\scratch-2026-12-09-889a68\\data\\work\\LXRA\\5HJS_A_LBD.cif"
+  },
+  {
+    "target": "LXRB",
+    "pdb_id": "5I4V",
+    "chain": "A",
+    "domain": "LBD",
+    "uniprot_range": [
+      216,
+      460
+    ],
+    "residues_kept": 244,
+    "residues_expected": 245,
+    "waters_removed": 41,
+    "additives_removed": 0,
+    "altloc_resolved": 0,
+    "ligands_extracted": [
+      "67S"
+    ],
+    "gaps": [
+      [
+        216,
+        216
+      ]
+    ],
+    "warnings": [
+      "author numbering renumbered by -1 (verified 98.4% identity)"
+    ],
+    "numbering_offset": -1,
+    "seq_identity": 0.9836,
+    "numbering_verified": true,
+    "path": "C:\\Users\\luca.romitelli\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\ea65bea6-d529-445e-a9e6-c1e0d61b3350\\84b260e5-ba09-4c52-a3ef-51ebb715162f\\scratch-2026-12-09-889a68\\data\\work\\LXRB\\5I4V_A_LBD.cif"
+  },
+  {
+    "target": "RXRA",
+    "pdb_id": "6LB4",
+    "chain": "A",
+    "domain": "LBD",
+    "uniprot_range": [
+      229,
+      462
+    ],
+    "residues_kept": 216,
+    "residues_expected": 234,
+    "waters_removed": 287,
+    "additives_removed": 4,
+    "altloc_resolved": 18,
+    "ligands_extracted": [
+      "E8L"
+    ],
+    "gaps": [
+      [
+        245,
+        248
+      ],
+      [
+        253,
+        262
+      ],
+      [
+        459,
+        462
+      ]
+    ],
+    "warnings": [
+      "author numbering already matches UniProt",
+      "1 gap(s) of >=5 residues: [(253, 262)] -- loop modelling needed if any borders the pocket"
+    ],
+    "numbering_offset": 0,
+    "seq_identity": 1.0,
+    "numbering_verified": true,
+    "path": "C:\\Users\\luca.romitelli\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\ea65bea6-d529-445e-a9e6-c1e0d61b3350\\84b260e5-ba09-4c52-a3ef-51ebb715162f\\scratch-2026-12-09-889a68\\data\\work\\RXRA\\6LB4_A_LBD.cif"
+  },
+  {
+    "target": "MUC5AC",
+    "pdb_id": "9GVJ",
+    "chain": "A",
+    "domain": "D1_D2_Dp_D3_assembly",
+    "uniprot_range": [
+      27,
+      1486
+    ],
+    "residues_kept": 690,
+    "residues_expected": 1460,
+    "waters_removed": 177,
+    "additives_removed": 14,
+    "altloc_resolved": 236,
+    "ligands_extracted": [],
+    "gaps": [
+      [
+        27,
+        66
+      ],
+      [
+        127,
+        129
+      ],
+      [
+        260,
+        262
+      ],
+      [
+        763,
+        1486
+      ]
+    ],
+    "warnings": [
+      "author numbering already matches UniProt",
+      "only 47% of the domain is present -- check whether the construct is truncated before docking",
+      "2 gap(s) of >=5 residues: [(27, 66), (763, 1486)] -- loop modelling needed if any borders the pocket"
+    ],
+    "numbering_offset": 0,
+    "seq_identity": 1.0,
+    "numbering_verified": true,
+    "path": "C:\\Users\\luca.romitelli\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\ea65bea6-d529-445e-a9e6-c1e0d61b3350\\84b260e5-ba09-4c52-a3ef-51ebb715162f\\scratch-2026-12-09-889a68\\data\\work\\MUC5AC\\9GVJ_A_D1_D2_Dp_D3_assembly.cif"
+  }
+]

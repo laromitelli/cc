@@ -1,0 +1,25 @@
+{
+  "stage": "pockets",
+  "started_utc": "2026-12-09T11:59:27.333545+00:00",
+  "finished_utc": "2026-12-09T11:59:27.373942+00:00",
+  "inputs": {},
+  "outputs": {
+    "reports\\boxes.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "parameters": {
+    "targets": [
+      "FXR",
+      "LXRA",
+      "LXRB",
+      "RXRA",
+      "MUC5AC"
+    ]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [],
+  "failures": []
+}

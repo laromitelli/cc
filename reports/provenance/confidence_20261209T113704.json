@@ -1,0 +1,19 @@
+{
+  "stage": "confidence",
+  "started_utc": "2026-12-09T11:37:04.310814+00:00",
+  "finished_utc": "2026-12-09T11:37:04.424334+00:00",
+  "inputs": {},
+  "outputs": {
+    "reports\\confidence.json": "a335296804cf44da34ad773050bbe9903a41fce2794365ae230dbd71cdfc87d2"
+  },
+  "parameters": {
+    "result_dir": "data\\raw\\afdb_test"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "requests": "2.32.3"
+  },
+  "notes": [],
+  "failures": []
+}
